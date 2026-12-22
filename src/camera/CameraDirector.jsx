@@ -127,9 +127,15 @@ export default function CameraDirector() {
     let touchY = null
     const onTouchStart = (e) => { touchY = e.touches[0].clientY }
     const onTouchMove = (e) => {
-      if (touchY === null || e.touches.length !== 2) return
-      s.pT = THREE.MathUtils.clamp(s.pT + (touchY - e.touches[0].clientY) * 0.0009, 0, 1)
-      touchY = e.touches[0].clientY
+      if (touchY === null || (e.touches.length !== 1 && e.touches.length !== 2)) return
+      const nextY = e.touches[0].clientY
+      const delta = touchY - nextY
+      if (s.intro >= 0.98 && Math.abs(delta) > 0.25) {
+        leaveFocus()
+        s.pT = THREE.MathUtils.clamp(s.pT + delta * 0.0012, 0, 1)
+        s.lastInput = live.time
+      }
+      touchY = nextY
     }
     const nearestFlower = (ray) => {
       let best = null, bd = 1e9
