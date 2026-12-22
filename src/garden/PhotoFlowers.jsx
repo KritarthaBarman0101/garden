@@ -1,4 +1,4 @@
-// Poppies, cosmos, buds and foliage drawn from the supplied photo asset library.
+﻿// Poppies, cosmos, buds and foliage drawn from the supplied photo asset library.
 //
 // All 17 cut-outs live in ONE texture (public/garden/atlas.webp, rects in src/garden-atlas.json),
 // so every photo flower in the garden is one draw call, plus one for the 3D stems.
@@ -264,7 +264,7 @@ function stemMesh(stems, uniforms) {
 }
 
 export default function PhotoFlowers({ quality = 'high' }) {
-  const tex = useLoader(THREE.TextureLoader, '/garden/atlas.webp')
+  const tex = useLoader(THREE.TextureLoader, import.meta.env.BASE_URL + 'garden/atlas.webp')
   const { cards, stems } = useMemo(() => {
     tex.colorSpace = THREE.SRGBColorSpace
     tex.anisotropy = 4
@@ -289,3 +289,4 @@ export default function PhotoFlowers({ quality = 'high' }) {
     </group>
   )
 }
+

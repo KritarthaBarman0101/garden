@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+﻿import { useMemo } from 'react'
 import { useLoader } from '@react-three/fiber'
 import * as THREE from 'three'
 import { rng, heightAt, PATH } from '../world/terrain'
@@ -19,7 +19,7 @@ const KINDS = [
 /** the night garden: moonflowers and Brahma Kamal open from their buds after sunset,
  *  Raat ki Rani glows softly and the bioluminescent flowers light up */
 export default function NightFlowers({ count = 520, from = 0.185, to = 0.4 }) {
-  const tex = useLoader(THREE.TextureLoader, '/night/night-atlas.png')
+  const tex = useLoader(THREE.TextureLoader, import.meta.env.BASE_URL + 'night/night-atlas.png')
   const mesh = useMemo(() => {
     tex.colorSpace = THREE.SRGBColorSpace
     tex.anisotropy = 8
@@ -93,3 +93,4 @@ export default function NightFlowers({ count = 520, from = 0.185, to = 0.4 }) {
   }, [tex, count, from, to])
   return <primitive object={mesh} />
 }
+
