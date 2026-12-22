@@ -236,7 +236,7 @@ export const SPECIES = {
     },
   },
   sunflower: {
-    name: 'Sunflower', latin: 'Helianthus annuus', weight: 0.55, scale: [0.9, 1.15], tints: ['#ffffff', '#ffe6a0'],
+    name: 'Sunflower', latin: 'Helianthus annuus Your favorite flower Rimli', weight: 0.55, scale: [0.9, 1.15], tints: ['#ffffff', '#ffe6a0'],
     build() {
       const h = 1.45, b = new Builder(h)
       const curve = new THREE.CatmullRomCurve3([V(0, 0, 0), V(0.03, h * 0.5, 0.02), V(0.06, h * 0.9, 0.06), V(0.05, h, 0.12)])
