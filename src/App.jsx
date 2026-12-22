@@ -1,4 +1,4 @@
-import { Suspense } from 'react'
+﻿import { Suspense } from 'react'
 import { Canvas } from '@react-three/fiber'
 import * as THREE from 'three'
 import World from './World'
@@ -7,8 +7,10 @@ import { REEL, CODE, SCENE_H } from './night/tod'
 import { CodeEditor } from './night/CodeEditor'
 import { ReelOverlay } from './night/Reel'
 
-// ?q=low | medium | high (default high). Lower it on laptops with integrated graphics.
-const quality = new URLSearchParams(window.location.search).get('q') || 'high'
+// Phones start with a lighter scene; ?q=medium or ?q=high can override it.
+const params = new URLSearchParams(window.location.search)
+const isMobile = window.matchMedia('(max-width: 768px)').matches
+const quality = params.get('q') || (isMobile ? 'low' : 'high')
 
 export default function App() {
   return (
@@ -31,3 +33,4 @@ export default function App() {
     </>
   )
 }
+

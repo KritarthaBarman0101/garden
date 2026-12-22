@@ -1,4 +1,4 @@
-import { useFrame } from '@react-three/fiber'
+﻿import { useFrame } from '@react-three/fiber'
 import { EffectComposer, Bloom, Vignette, DepthOfField } from '@react-three/postprocessing'
 import { useRef } from 'react'
 import { Terrain, Grass, SpriteFlowers, LeafSprites, SpriteScale, Sky, Clouds, SUN, FOG } from './world/Landscape'
@@ -58,7 +58,9 @@ function Sun({ mapSize }) {
   )
 }
 
-const FX = new URLSearchParams(window.location.search).get('fx') !== '0' // ?fx=0 turns off post effects (debugging)
+const params = new URLSearchParams(window.location.search)
+const isMobile = window.matchMedia('(max-width: 768px)').matches
+const FX = params.get('fx') === '1' || (!isMobile && params.get('fx') !== '0') // mobile devices skip costly post effects by default
 
 export default function World({ quality = 'high' }) {
   const q = QUALITY[quality] || QUALITY.high
@@ -98,3 +100,4 @@ export default function World({ quality = 'high' }) {
     </>
   )
 }
+
