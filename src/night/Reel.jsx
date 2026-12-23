@@ -1,10 +1,11 @@
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { PATH, heightAt } from '../world/terrain'
 import { SUN, FOG } from '../world/Landscape'
 import { tod, todAt, reel, sm, MOON, DUR, CODE, SCENE_H } from './tod'
 import { updateEditor } from './CodeEditor'
+import { setAmbience } from '../audio/ambience'
 import '@fontsource/cormorant-garamond/500-italic.css'
 import '@fontsource/cormorant-garamond/600.css'
 import '@fontsource/manrope/500.css'
@@ -13,6 +14,7 @@ import '@fontsource/great-vibes/400.css'
 
 const SUN_DAY = SUN.clone(), SUN_SET = new THREE.Vector3(-0.56, -0.05, -0.83).normalize()
 const FOG_DAY = FOG.color.clone(), FOG_DUSK = new THREE.Color('#e0957f'), FOG_NIGHT = new THREE.Color('#7a7f96')
+const PLAYBACK_RATE = 0.82
 export { DUR }
 
 /** sets the sun, fog and the time-of-day uniforms for a given moment */
@@ -100,7 +102,7 @@ export function ReelDriver() {
     let raf = 0
     if (!new URLSearchParams(window.location.search).has('render')) {
       const start = performance.now()
-      const loop = () => { window.setTime(((performance.now() - start) / 1000) % DUR); raf = requestAnimationFrame(loop) }
+      const loop = () => { window.setTime((((performance.now() - start) / 1000) * PLAYBACK_RATE) % DUR); raf = requestAnimationFrame(loop) }
       raf = requestAnimationFrame(loop)
     }
     return () => { cancelAnimationFrame(raf); delete window.setTime }
@@ -121,9 +123,19 @@ export function ReelCamera() {
 
 /** titles for the reel (DOM, over the canvas) */
 export function ReelOverlay() {
+  const [soundOn, setSoundOn] = useState(false)
+  const toggleSound = () => {
+    const next = !soundOn
+    setSoundOn(next)
+    setAmbience(next)
+  }
+  useEffect(() => () => setAmbience(false), [])
   const sh = '0 2px 22px rgba(60,20,0,.45), 0 1px 3px rgba(0,0,0,.25)'
   return (
     <div id="reel-ov" style={{ position: 'fixed', left: 0, right: 0, top: 0, height: CODE ? SCENE_H : '100%', overflow: 'hidden', pointerEvents: 'none', color: '#fff', textAlign: 'center' }}>
+      <button type="button" onClick={toggleSound} aria-pressed={soundOn} style={{ position: 'absolute', top: 18, right: 18, zIndex: 2, pointerEvents: 'auto', padding: '10px 16px', border: '1px solid rgba(255,255,255,.45)', borderRadius: 999, background: 'rgba(20,25,30,.35)', color: '#fff', font: '600 13px Manrope', cursor: 'pointer', backdropFilter: 'blur(8px)' }}>
+        {soundOn ? 'Sound on' : 'Play music'}
+      </button>
       <div id="r-clock" style={{ position: 'absolute', top: 60, left: 0, right: 0, font: '600 15px Manrope', letterSpacing: 5, opacity: 0, textShadow: '0 1px 8px rgba(0,0,0,.4)' }} />
       <div id="r-shade" style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 520, background: 'linear-gradient(rgba(45,18,4,.42), rgba(45,18,4,.18) 55%, transparent)', opacity: 0 }} />
       <div id="r-title" style={{ position: 'absolute', top: 150, left: 40, right: 40, textShadow: sh, opacity: 0 }}>
@@ -131,7 +143,6 @@ export function ReelOverlay() {
         <div style={{ font: '600 50px/1.02 "Cormorant Garamond"' }}>she loves flowers…</div>
         <div style={{ font: 'italic 500 31px/1.15 "Cormorant Garamond"', marginTop: 12 }}>so I coded her a garden<br />that never wilts</div>
       </div>
-      <div id="r-wm" style={{ position: 'absolute', bottom: CODE ? 22 : 300, left: 0, right: 0, font: '600 17px Manrope', letterSpacing: 1.5, color: 'rgba(255,255,255,.62)', textShadow: '0 1px 6px rgba(0,0,0,.35)' }}>@arpita_techai</div>
     </div>
   )
 }

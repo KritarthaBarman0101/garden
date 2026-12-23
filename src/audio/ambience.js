@@ -79,7 +79,7 @@
 // }
 
 
-import songUrl from './Tum.mp3?url'
+import songUrl from './Janiye.mp3?url'
 
 const audio = new Audio(songUrl)
 audio.loop = true
