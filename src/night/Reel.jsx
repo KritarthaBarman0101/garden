@@ -14,7 +14,7 @@ import '@fontsource/great-vibes/400.css'
 
 const SUN_DAY = SUN.clone(), SUN_SET = new THREE.Vector3(-0.56, -0.05, -0.83).normalize()
 const FOG_DAY = FOG.color.clone(), FOG_DUSK = new THREE.Color('#e0957f'), FOG_NIGHT = new THREE.Color('#7a7f96')
-const PLAYBACK_RATE = 0.82
+const PLAYBACK_RATE = 0.72
 export { DUR }
 
 /** sets the sun, fog and the time-of-day uniforms for a given moment */
